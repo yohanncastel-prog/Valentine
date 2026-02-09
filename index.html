@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ma Valentine 💖</title>
+
+  <!-- Important pour mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(180deg, #ff7eb3, #ff2e63);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .card {
+      background: #ffe6f0;
+      border: 5px dotted #ff2e63;
+      border-radius: 25px;
+      padding: 30px 20px;
+      width: 90%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(255, 0, 100, 0.5);
+    }
+
+    h1 {
+      color: #ff2e63;
+      font-size: 2em;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 180px;
+    }
+
+    button {
+      width: 80%;
+      font-size: 1.4em;
+      padding: 18px 0;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      position: absolute;
+      left: 10%;
+      transition: 0.25s ease;
+    }
+
+    #yes {
+      background: #ff2e63;
+      color: white;
+      top: 20px;
+    }
+
+    #no {
+      background: #bbb;
+      color: white;
+      top: 100px;
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 26px;
+      animation: floatUp 4s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-140px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎶 Musique douce -->
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2b7f8c1c4d.mp3?filename=romantic-piano-112191.mp3">
+  </audio>
+
+  <div class="card">
+    <h1>💖 Veux-tu être ma Valentine ? 💖</h1>
+    <div class="buttons">
+      <button id="yes">Oui</button>
+      <button id="no">Non</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    let yesScale = 1;
+
+    // Le bouton Non fuit au toucher 👀
+    function moveNoButton() {
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+
+      yesScale += 0.12;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener("touchstart", moveNoButton);
+    noBtn.addEventListener("mouseenter", moveNoButton); // au cas où
+
+    // Pluie de cœurs + message 💘
+    yesBtn.addEventListener("click", () => {
+      for (let i = 0; i < 50; i++) {
+        createHeart();
+      }
+      setTimeout(() => {
+        alert("💞 OUIIIII 💞");
+      }, 300);
+    });
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.top = Math.random() * 100 + "vh";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 4000);
+    }
+  </script>
+
+</body>
+</html>
